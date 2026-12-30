@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -10,7 +9,6 @@ import {
 } from "@tanstack/react-router";
 import { type ReactNode } from "react";
 import { buttonStyles } from "@/components/site/buttonStyles";
-import { BookCallButton } from "@/components/site/PageBlocks";
 import { Footer } from "@/components/site/Footer";
 import { Navigation } from "@/components/site/Navigation";
 
@@ -18,20 +16,15 @@ import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <section className="surface-dark bg-obsidian text-paper">
-      <div className="container-site flex min-h-[70svh] flex-col justify-center pb-24 pt-[calc(var(--nav-h)+4rem)]">
-        <p className="eyebrow text-ash">404</p>
-        <h1 className="type-page mt-5">Page not found</h1>
-        <p className="mt-5 max-w-md text-lg text-ash">
-          The page you're looking for doesn't exist or has moved.
-        </p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <BookCallButton />
-          <Link to="/" className={buttonStyles.quietDark}>
-            Go to the homepage
-          </Link>
-        </div>
-      </div>
+    <section className="container-site flex min-h-[65svh] flex-col items-start justify-center py-20">
+      <p className="eyebrow text-muted">404</p>
+      <h1 className="type-section mt-5">Page not found</h1>
+      <p className="type-body mt-4 max-w-md text-muted">
+        The page you're looking for doesn't exist or has moved.
+      </p>
+      <a href="/" className={`${buttonStyles.dark} mt-8`}>
+        Go to the homepage
+      </a>
     </section>
   );
 }
@@ -41,29 +34,27 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const router = useRouter();
 
   return (
-    <div className="surface-dark flex min-h-screen items-center justify-center bg-obsidian px-5 text-paper">
-      <div className="max-w-md text-center">
-        <h1 className="type-section">This page didn't load</h1>
-        <p className="mt-4 text-ash">
-          Something went wrong on our end. You can try again or head back home.
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button
-            type="button"
-            onClick={() => {
-              router.invalidate();
-              reset();
-            }}
-            className={buttonStyles.primary}
-          >
-            Try again
-          </button>
-          <a href="/" className={buttonStyles.quietDark}>
-            Go home
-          </a>
-        </div>
+    <section className="container-site flex min-h-screen flex-col items-start justify-center py-20">
+      <h1 className="type-section">This page didn't load</h1>
+      <p className="type-body mt-4 max-w-md text-muted">
+        Something went wrong on our end. You can try again or head back home.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <button
+          type="button"
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
+          className={buttonStyles.dark}
+        >
+          Try again
+        </button>
+        <a href="/" className="lime-underline px-0.5 py-3 font-bold">
+          Go home
+        </a>
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -72,23 +63,24 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Up2Linkd" },
-      {
-        name: "description",
-        content:
-          "Upwork and LinkedIn client acquisition for agencies and skilled freelancers: clearer positioning, professional profiles, and a focused acquisition process.",
-      },
-      { property: "og:site_name", content: "Up2Linkd" },
+      { title: "Up2Linked" },
+      { name: "description", content: "GTM partner for B2B growth." },
+      { property: "og:site_name", content: "Up2Linked" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "theme-color", content: "#0A0A0A" },
+      { name: "theme-color", content: "#F4F1E6" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@700..800&display=swap",
+      },
+      {
+        // Only the letters of "money", the one word set in a serif
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,560&text=money&display=swap",
       },
       {
         rel: "stylesheet",
@@ -126,7 +118,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:font-semibold focus:text-obsidian"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-lime focus:px-5 focus:py-3 focus:font-semibold focus:text-ink"
       >
         Skip to content
       </a>

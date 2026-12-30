@@ -1,17 +1,11 @@
 import { cn } from "@/lib/utils";
 
-const buttonBase =
-  "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-display text-[0.95rem] font-semibold transition";
+const pill =
+  "group inline-flex h-13 items-center justify-center gap-2.5 whitespace-nowrap rounded-full px-7 font-bold tracking-[-0.01em] transition-[translate,background-color] duration-200 hover:-translate-y-px active:translate-y-0";
 
 export const buttonStyles = {
-  /** The one primary CTA style: Book a Discovery Call. */
-  primary: cn(buttonBase, "bg-lime text-obsidian hover:brightness-95"),
-  /** Quieter action on dark backgrounds. */
-  quietDark: cn(buttonBase, "border border-line-dark text-paper hover:border-paper/40"),
-  /** Quieter action on warm white. */
-  quietLight: cn(buttonBase, "border border-line-light text-obsidian hover:border-obsidian/40"),
-  /** Solid secondary action on warm white. */
-  dark: cn(buttonBase, "bg-obsidian text-paper hover:bg-graphite"),
-  /** Solid secondary action on black. */
-  light: cn(buttonBase, "bg-paper text-obsidian hover:bg-white"),
+  /** On cream and white. */
+  dark: cn(pill, "bg-ink text-cream hover:bg-[#23261f]"),
+  /** On black. */
+  lime: cn(pill, "bg-lime text-ink hover:bg-[#a9d61f]"),
 };

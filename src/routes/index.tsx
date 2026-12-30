@@ -1,39 +1,64 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { BuildSection } from "@/components/site/BuildSection";
 import { HeroSection } from "@/components/site/HeroSection";
 import {
-  BuildSection,
+  ExpectSection,
   FaqSection,
-  HowItWorksSection,
-  LinkedInBrandSection,
+  FinalCta,
+  GtmSection,
+  GuaranteeSection,
+  IndustriesSection,
   ProblemSection,
+  ProcessSection,
   ServicesSection,
 } from "@/components/site/HomeSections";
-import { CtaBand } from "@/components/site/PageBlocks";
-import { pageHead } from "@/lib/seo";
+import { faqs, siteConfig } from "@/config/site";
+import { useReveal } from "@/hooks/use-reveal";
+
+const title = "Up2Linked — Qualified Client Conversations That Turn Into Money";
+const description =
+  "Done-for-you GTM system for agencies and B2B companies. Upwork, LinkedIn, email and ads, chosen by fit. Written output target, weekly reporting.";
 
 export const Route = createFileRoute("/")({
-  head: () =>
-    pageHead(
-      "Up2Linkd — Upwork & LinkedIn client acquisition",
-      "Up2Linkd helps agencies and skilled freelancers strengthen their positioning, build professional visibility, and create a focused client-acquisition process through Upwork and LinkedIn.",
-    ),
-  component: Index,
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: `${siteConfig.url}/` },
+      {
+        "script:ld+json": {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((faq) => ({
+            "@type": "Question",
+            name: faq.question,
+            acceptedAnswer: { "@type": "Answer", text: faq.answer },
+          })),
+        },
+      },
+    ],
+    links: [{ rel: "canonical", href: `${siteConfig.url}/` }],
+  }),
+  component: Home,
 });
 
-function Index() {
+function Home() {
+  useReveal();
   return (
     <>
       <HeroSection />
       <ProblemSection />
-      <ServicesSection />
+      <GtmSection />
       <BuildSection />
-      <LinkedInBrandSection />
-      <HowItWorksSection />
+      <ServicesSection />
+      <IndustriesSection />
+      <ProcessSection />
+      <GuaranteeSection />
+      <ExpectSection />
       <FaqSection />
-      <CtaBand
-        title="Ready to build a clearer path to clients?"
-        text="Tell us where you are today and what you want to improve."
-      />
+      <FinalCta />
     </>
   );
 }

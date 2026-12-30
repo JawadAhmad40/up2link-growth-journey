@@ -1,22 +1,23 @@
 # Up2link Growth Journey
 
-Marketing site for Up2Linkd, built with TanStack Start (React 19, TypeScript, Tailwind CSS 4).
-Up2Linkd helps agencies and skilled freelancers win clients through Upwork and LinkedIn.
+Marketing site for Up2Linked, built with TanStack Start (React 19, TypeScript, Tailwind CSS 4).
+Up2Linked is a GTM partner that brings agencies and B2B companies qualified client conversations.
 
-## Pages
+## The site
 
-| Route                         | Page                                                        |
-| ----------------------------- | ----------------------------------------------------------- |
-| `/`                           | Homepage                                                    |
-| `/services/agency-growth`     | Agency Growth (flagship, 90-day minimum)                    |
-| `/services/freelancer-growth` | Freelancer Growth                                           |
-| `/services/upwork-launch`     | Upwork Launch                                               |
-| `/our-approach`               | Our Approach                                                |
-| `/contact`                    | Contact form. `?service=` and `?channel=` preselect answers |
+The site is one page. Its wording comes from the owner's brief and mockup of 30 December 2026, so
+change it only with the owner's approval.
 
-Services, form options and links live in `src/config/site.ts`. The contact form is not
-connected to an inbox yet: `src/lib/inquiry.ts` is the place to wire one up, and until then the
-form tells visitors their details were not sent.
+**Before publishing**, set `bookingUrl` in `src/config/site.ts`. Until then every "Book a Planning
+Call" button only scrolls to the closing section.
+
+| File                   | What it holds                                 |
+| ---------------------- | --------------------------------------------- |
+| `src/config/site.ts`   | Booking link, menu links and FAQs             |
+| `src/routes/index.tsx` | Section order, page title and search metadata |
+| `src/components/site/` | The sections                                  |
+| `src/styles.css`       | Colors, type sizes and motion                 |
+| `vite.config.ts`       | Redirects from the previous site's pages      |
 
 ## Development
 

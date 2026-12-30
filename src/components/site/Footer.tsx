@@ -1,87 +1,41 @@
-import { Link } from "@tanstack/react-router";
+import { bookingLink, navLinks } from "@/config/site";
 import { BrandWordmark } from "./BrandWordmark";
-import { services, siteConfig } from "@/config/site";
 
-const footerLink = "text-ash transition-colors hover:text-paper";
+const footerLink =
+  "inline-flex min-h-11 items-center text-[0.9375rem] font-medium text-muted-dark transition-colors hover:text-cream";
 
+/** No email or phone here: the owner's brief leaves contact details out until they're approved. */
 export function Footer() {
   return (
-    <footer className="surface-dark border-t border-line-dark bg-obsidian text-paper">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <Link to="/" aria-label="Up2Linkd home" className="text-3xl">
-            <BrandWordmark />
-          </Link>
-          <p className="mt-5 max-w-sm text-sm leading-relaxed text-ash">
-            Upwork and LinkedIn client acquisition for agencies and skilled freelancers.
-          </p>
-        </div>
-        <nav
-          aria-label="Footer"
-          className="grid grid-cols-2 gap-10 text-sm sm:grid-cols-3 md:col-span-7"
-        >
+    <footer className="surface-dark border-t border-line-dark bg-ink text-cream">
+      <div className="container-site py-11 md:pb-10 md:pt-14">
+        <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="eyebrow text-paper">Services</p>
-            <ul className="mt-5 space-y-3">
-              {services.map((s) => (
-                <li key={s.id}>
-                  <Link to={s.path} className={footerLink}>
-                    {s.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <a href="/#top" aria-label="Up2Linked home" className="text-2xl">
+              <BrandWordmark dark />
+            </a>
+            <p className="mt-3.5 text-[0.9375rem] text-muted-dark">GTM partner for B2B growth.</p>
           </div>
-          <div>
-            <p className="eyebrow text-paper">Company</p>
-            <ul className="mt-5 space-y-3">
-              <li>
-                <Link to="/our-approach" className={footerLink}>
-                  Our Approach
-                </Link>
-              </li>
-              <li>
-                <Link to="/contact" className={footerLink}>
-                  Contact
-                </Link>
-              </li>
-              {siteConfig.linkedinUrl && (
-                <li>
-                  <a
-                    href={siteConfig.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={footerLink}
-                  >
-                    LinkedIn
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-8 md:-mt-2 md:justify-end">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className={footerLink}>
+                    {link.label}
                   </a>
                 </li>
-              )}
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow text-paper">Legal</p>
-            <ul className="mt-5 space-y-3">
+              ))}
               <li>
-                <Link to="/privacy" className={footerLink}>
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/terms" className={footerLink}>
-                  Terms of Service
-                </Link>
+                <a {...bookingLink} className={footerLink}>
+                  Book a Planning Call
+                </a>
               </li>
             </ul>
-          </div>
-        </nav>
-      </div>
-      <div className="container-site flex flex-col gap-3 border-t border-line-dark py-8 text-xs leading-relaxed text-ash md:flex-row md:items-center md:justify-between">
-        <p>
-          Up2Linkd is an independent service provider and is not affiliated with or endorsed by
-          Upwork or LinkedIn.
+          </nav>
+        </div>
+        <p className="mt-10 border-t border-line-dark pt-6 text-sm text-muted-dark">
+          © {new Date().getFullYear()} Up2Linked
         </p>
-        <p className="shrink-0">© {new Date().getFullYear()} Up2Linkd</p>
       </div>
     </footer>
   );

@@ -41,7 +41,16 @@ export default defineConfig(({ command }) => ({
       },
     }),
     // Production server bundle: Cloudflare Workers unless the build host is auto-detected
-    command === "build" && nitro({ defaultPreset: "cloudflare-module" }),
+    command === "build" &&
+      nitro({
+        defaultPreset: "cloudflare-module",
+        // Pages of the previous site, now sections of the homepage
+        routeRules: {
+          "/services/**": { redirect: { to: "/#services", status: 301 } },
+          "/our-approach": { redirect: { to: "/#process", status: 301 } },
+          "/contact": { redirect: { to: "/#book", status: 301 } },
+        },
+      }),
     viteReact(),
   ],
 }));

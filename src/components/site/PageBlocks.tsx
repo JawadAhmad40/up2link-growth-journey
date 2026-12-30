@@ -1,182 +1,170 @@
-import type { ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
-import { Check } from "lucide-react";
-import type { ContactSearch } from "@/config/site";
+import { Fragment, type ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
+import { bookingLink } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { buttonStyles } from "./buttonStyles";
 
-/** The site's single primary CTA. Pass the service or channel to preselect on the form. */
-export function BookCallButton({
-  service,
-  channel,
+/** The site's one call to action: a pill on light or black, or a text link inside cards. */
+export function BookCallLink({
+  look = "dark",
+  arrow = true,
   className,
-}: ContactSearch & { className?: string }) {
-  const search: ContactSearch = {};
-  if (service) search.service = service;
-  if (channel) search.channel = channel;
+}: {
+  look?: "dark" | "lime" | "text";
+  arrow?: boolean;
+  className?: string;
+}) {
+  const isText = look === "text";
   return (
-    <Link to="/contact" search={search} className={cn(buttonStyles.primary, className)}>
-      Book a Discovery Call
-    </Link>
+    <a
+      {...bookingLink}
+      className={cn(
+        isText
+          ? "group inline-flex items-center gap-2.5 self-start py-2 font-bold"
+          : buttonStyles[look],
+        className,
+      )}
+    >
+      {isText ? (
+        <span className="lime-underline pb-1">Book a Planning Call</span>
+      ) : (
+        "Book a Planning Call"
+      )}
+      {arrow && (
+        <ArrowRight
+          aria-hidden
+          strokeWidth={2.25}
+          className="size-[1.1em] shrink-0 transition-transform duration-200 group-hover:translate-x-[3px]"
+        />
+      )}
+    </a>
   );
 }
 
-/** Black page header used by every page except the homepage. */
-export function PageHero({
-  eyebrow,
-  title,
-  lead,
+/** Flat concentric circles, the brand shape behind the hero and black sections. */
+export function Circles({ dark = false, className }: { dark?: boolean; className?: string }) {
+  const line = dark ? "var(--cream)" : "var(--ink)";
+  return (
+    <svg viewBox="0 0 620 620" fill="none" className={cn("absolute", className)}>
+      <circle cx="310" cy="310" r="308" stroke={line} strokeOpacity=".1" />
+      <circle cx="310" cy="310" r="238" stroke={line} strokeOpacity=".08" />
+      <circle cx="310" cy="310" r="168" fill="var(--lime)" fillOpacity={dark ? 0.1 : 0.13} />
+      <circle
+        cx="310"
+        cy="310"
+        r="168"
+        stroke={dark ? "var(--lime)" : "#7fb30f"}
+        strokeOpacity={dark ? 0.25 : 0.28}
+      />
+      <circle cx="310" cy="310" r="98" stroke={line} strokeOpacity=".07" />
+    </svg>
+  );
+}
+
+/** The dot grid and circles behind black sections; `flip` mirrors them. */
+export function InkShapes({ flip = false }: { flip?: boolean }) {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div
+        className={cn(
+          "dot-grid absolute top-5 h-30 w-[9.5rem] text-cream/20 lg:top-10 lg:h-[10.75rem] lg:w-60",
+          flip
+            ? "right-2.5 [mask-image:linear-gradient(to_bottom_left,black_30%,transparent_92%)] lg:right-[4vw]"
+            : "left-2.5 [mask-image:linear-gradient(to_bottom_right,black_30%,transparent_92%)] lg:left-[4vw]",
+        )}
+      />
+      <Circles
+        dark
+        className={cn(
+          "-bottom-65 size-105 md:-bottom-90 md:size-155",
+          flip ? "-left-50 md:-left-60" : "-right-50 md:-right-60",
+        )}
+      />
+    </div>
+  );
+}
+
+const tones = {
+  cream: "",
+  white: "border-y border-line bg-white",
+  ink: "surface-dark overflow-hidden bg-ink text-cream",
+};
+
+/** A numbered page section, labelled by the SectionTitle inside it (give both the same `id`). */
+export function Section({
+  id,
+  index,
+  label,
+  tone = "cream",
+  flipShapes = false,
   children,
 }: {
-  eyebrow: string;
-  title: ReactNode;
-  lead?: ReactNode;
-  children?: ReactNode;
+  id: string;
+  index: string;
+  label: string;
+  tone?: keyof typeof tones;
+  flipShapes?: boolean;
+  children: ReactNode;
 }) {
+  const dark = tone === "ink";
   return (
-    <section className="surface-dark bg-obsidian text-paper">
-      <div className="container-site pb-20 pt-[calc(var(--nav-h)+4rem)] md:pb-24 md:pt-[calc(var(--nav-h)+5.5rem)]">
-        <p className="eyebrow text-ash">{eyebrow}</p>
-        <h1 className="type-page mt-5 max-w-4xl">{title}</h1>
-        {lead && <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ash">{lead}</p>}
-        {children && <div className="mt-10">{children}</div>}
+    <section
+      id={id}
+      aria-labelledby={`${id}-title`}
+      className={cn("section-pad relative", tones[tone])}
+    >
+      {dark && <InkShapes flip={flipShapes} />}
+      <div className="container-site relative">
+        <p className={cn("eyebrow flex items-center gap-3.5", dark ? "text-lime" : "text-muted")}>
+          <span className={cn("font-display font-extrabold", !dark && "text-ink")}>{index}</span>
+          {label}
+          <span aria-hidden className={cn("h-px flex-1", dark ? "bg-line-dark" : "bg-ink/15")} />
+        </p>
+        {children}
       </div>
     </section>
   );
 }
 
-export function Section({
+/** Heading text that breaks between its phrases, and inside one only when it cannot fit. */
+export function Phrases({ of: phrases }: { of: string[] }) {
+  return phrases.map((phrase, i) => (
+    <Fragment key={phrase}>
+      {i > 0 && " "}
+      <span className="inline-block">{phrase}</span>
+    </Fragment>
+  ));
+}
+
+/** Section heading with an optional intro: below it, or beside it from desktop up (`split`). */
+export function SectionTitle({
   id,
+  intro,
+  split = false,
   className,
   children,
 }: {
-  id?: string;
+  id: string;
+  intro?: ReactNode;
+  split?: boolean;
   className?: string;
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cn("section-pad", className)}>
-      <div className="container-site">{children}</div>
-    </section>
-  );
-}
-
-export function SectionHead({
-  eyebrow,
-  title,
-  intro,
-  className,
-}: {
-  eyebrow?: string;
-  title: ReactNode;
-  intro?: ReactNode;
-  className?: string;
-}) {
-  return (
-    <div className={cn("reveal max-w-3xl", className)}>
-      {eyebrow && <p className="eyebrow text-ink-soft">{eyebrow}</p>}
-      <h2 className={cn("type-section", eyebrow && "mt-4")}>{title}</h2>
-      {intro && <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink-soft">{intro}</p>}
+    <div className={cn(split && "lg:grid lg:grid-cols-12 lg:gap-x-6", className)}>
+      <h2 id={`${id}-title`} className={cn("type-section", split && "lg:col-span-7")}>
+        {children}
+      </h2>
+      {intro && (
+        <p
+          className={cn(
+            "type-body mt-5 text-muted",
+            split ? "lg:col-span-5 lg:mt-1.5" : "max-w-[40rem]",
+          )}
+        >
+          {intro}
+        </p>
+      )}
     </div>
-  );
-}
-
-/** Short checked list for "what can be included" style content. */
-export function CheckList({ items, className }: { items: string[]; className?: string }) {
-  return (
-    <ul className={cn("grid gap-x-10 gap-y-4 sm:grid-cols-2", className)}>
-      {items.map((item) => (
-        <li key={item} className="flex gap-3 leading-snug">
-          <Check className="mt-0.5 size-4 shrink-0" aria-hidden />
-          {item}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Problems, principles and similar short points: a title and one or two lines each. */
-export function PointGrid({
-  points,
-  className,
-}: {
-  points: { title: string; text: string }[];
-  className?: string;
-}) {
-  return (
-    <ul className={cn("grid gap-x-10 gap-y-12 md:grid-cols-3", className)}>
-      {points.map((p) => (
-        <li key={p.title} className="reveal border-t border-line-light pt-6">
-          <h3 className="type-title">{p.title}</h3>
-          <p className="mt-3 leading-relaxed text-ink-soft">{p.text}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-/** Who handles what: Up2Linkd on one side, the client on the other. */
-export function Responsibilities({
-  ours,
-  yours,
-  yoursTitle,
-  note,
-}: {
-  ours: string[];
-  yours: string[];
-  yoursTitle: string;
-  note?: ReactNode;
-}) {
-  return (
-    <div className="reveal">
-      <div className="grid overflow-hidden rounded-3xl border border-line-light md:grid-cols-2">
-        <div className="bg-white/60 p-8 md:p-10">
-          <h3 className="type-title flex items-center gap-3">
-            <span className="size-2.5 rounded-full bg-lime ring-1 ring-obsidian/20" aria-hidden />
-            What Up2Linkd handles
-          </h3>
-          <CheckList items={ours} className="mt-6 sm:grid-cols-1" />
-        </div>
-        <div className="border-t border-line-light p-8 md:border-l md:border-t-0 md:p-10">
-          <h3 className="type-title">{yoursTitle}</h3>
-          <CheckList items={yours} className="mt-6 sm:grid-cols-1" />
-        </div>
-      </div>
-      {note && <p className="mt-6 max-w-2xl leading-relaxed text-ink-soft">{note}</p>}
-    </div>
-  );
-}
-
-/** Engagement terms as a quiet two-column list. */
-export function Terms({ terms }: { terms: { label: string; text: string }[] }) {
-  return (
-    <dl className="reveal divide-y divide-line-light border-y border-line-light">
-      {terms.map((t) => (
-        <div key={t.label} className="grid gap-2 py-6 md:grid-cols-[16rem_1fr] md:gap-10">
-          <dt className="font-display font-semibold">{t.label}</dt>
-          <dd className="leading-relaxed text-ink-soft">{t.text}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-/** Closing call to action, in black so it leads into the footer. */
-export function CtaBand({
-  title,
-  text,
-  service,
-  channel,
-}: { title: ReactNode; text: ReactNode } & ContactSearch) {
-  return (
-    <section className="surface-dark bg-obsidian text-paper">
-      <div className="container-site section-pad">
-        <div className="reveal max-w-3xl">
-          <h2 className="type-section">{title}</h2>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-ash">{text}</p>
-          <BookCallButton service={service} channel={channel} className="mt-10" />
-        </div>
-      </div>
-    </section>
   );
 }
