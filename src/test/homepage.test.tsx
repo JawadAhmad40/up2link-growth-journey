@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { Footer } from "@/components/site/Footer";
 import { Navigation } from "@/components/site/Navigation";
-import { faqs } from "@/config/site";
+import { faqs, siteConfig } from "@/config/site";
 import { Route } from "@/routes/index";
 
 // The page as the server sends it, before any JavaScript runs
@@ -24,6 +24,16 @@ describe("homepage", () => {
     expect(targets.length).toBeGreaterThan(0);
     for (const id of new Set(targets)) {
       expect(page.querySelector(`[id="${id}"]`), `#${id}`).not.toBeNull();
+    }
+  });
+
+  it("opens the booking page from every call link", () => {
+    const callLinks = [...page.querySelectorAll("a")].filter((a) =>
+      a.textContent?.includes("Book a Planning Call"),
+    );
+    expect(callLinks.length).toBeGreaterThan(0);
+    for (const link of callLinks) {
+      expect(link.getAttribute("href")).toBe(siteConfig.bookingUrl);
     }
   });
 

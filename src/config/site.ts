@@ -6,17 +6,12 @@
 export const siteConfig = {
   name: "Up2Linked",
   url: "https://up2linked.com",
-  /**
-   * Where every "Book a Planning Call" button goes, e.g. a Calendly link. While this is null the
-   * buttons only scroll to the closing section, so set it before publishing.
-   */
-  bookingUrl: null as string | null,
+  /** The owner's Calendly page, where every "Book a Planning Call" link goes. */
+  bookingUrl: "https://calendly.com/ijawadahmad80/30min",
 };
 
 /** Link attributes shared by everything that says "Book a Planning Call". */
-export const bookingLink = siteConfig.bookingUrl
-  ? { href: siteConfig.bookingUrl, target: "_blank", rel: "noopener" }
-  : { href: "/#book" };
+export const bookingLink = { href: siteConfig.bookingUrl, target: "_blank", rel: "noopener" };
 
 export const navLinks = [
   { label: "Services", href: "/#services" },

@@ -8,8 +8,8 @@ Up2Linked is a GTM partner that brings agencies and B2B companies qualified clie
 The site is one page. Its wording comes from the owner's brief and mockup of 30 December 2026, so
 change it only with the owner's approval.
 
-**Before publishing**, set `bookingUrl` in `src/config/site.ts`. Until then every "Book a Planning
-Call" button only scrolls to the closing section.
+Every "Book a Planning Call" link opens the owner's Calendly page, set as `bookingUrl` in
+`src/config/site.ts`.
 
 | File                   | What it holds                                 |
 | ---------------------- | --------------------------------------------- |
